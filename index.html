@@ -4,27 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cool Letters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
       body {
         background-color: #161616;
+        /*background-image: url("bg1.png");*/
         background-repeat: no-repeat;
         background-size: cover;
         z-index: -20;
         min-height: 100vh;
         overflow-x: hidden;
+        font-family: "Open Sans", sans-serif;
       }
       .letterouter {
         overflow: hidden;
         border-radius: 6px;
-        transition: transform 0.3s ease;
+        transition: scale 0.3s ease;
+        scale: 1;
         position: absolute;
         transform: rotate(var(--rot, 0deg));
         border: 4px solid black;
         box-shadow: 0 8px 12px rgba(0, 0, 0, 0.8);
         background-color: #000000;
-        animation: 
-          idlerot 0.6s ease-in-out infinite alternate,
-          idlemove 0.4s ease-in-out infinite alternate;
+        animation: idlerot 0.7s ease-in-out infinite alternate;
         animation-delay: var(--delay, 0s);
       }
       .letterouter img {
@@ -41,7 +45,7 @@
         width: 100%;
         margin: 0;
         padding: 0;
-        color: #b83bea;
+        color: #9694fe;
       }
       .letterouter:hover {
         scale: 1.3;
@@ -49,18 +53,10 @@
       }
       @keyframes idlerot {
         0% {
-          rotate: -15deg;
+          rotate: -10deg;
         }
         100% {
-          rotate: 15deg;
-        }
-      }
-      @keyframes idlemove {
-        0% {
-          transform: rotate(var(--rot, 0deg)) translateY(10px);
-        }
-        100% {
-          transform: rotate(var(--rot, 0deg)) translateY(-10px);
+          rotate: 10deg;
         }
       }
     </style>
@@ -68,6 +64,7 @@
 <body>
     <script>
       const str = "elusive violet eyes";
+      const available = ["E", "L", "U", "S", "I", "V", "O", "T", "Y"];
 
       for (let i = 0; i < str.length; i++) {
         const char = str[i].toUpperCase();
@@ -81,10 +78,19 @@
           letterDiv.style.setProperty("--rot", `${30*Math.random()-15}deg`);
           letterDiv.style.setProperty("--delay", `${Math.random()*0.5}s`);
 
-          const letterImg = document.createElement("img");
-          letterImg.src = `${char}i.png`;
-          letterImg.alt = `${char}`;
-          letterDiv.appendChild(letterImg);
+          if (available.includes(char)) {
+            const letterImg = document.createElement("img");
+            letterImg.src = `images/${char}i.png`;
+            letterImg.alt = `${char}`;
+            letterDiv.appendChild(letterImg);
+          }
+          else
+          {
+            const letterImg = document.createElement("h1");
+            letterImg.textContent = char;
+            letterImg.style.fontSize = `${Math.round(100 / (str.length - 1))}vw`;
+            letterDiv.appendChild(letterImg);
+          }
 
           document.body.appendChild(letterDiv);
         }
