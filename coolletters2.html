@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cool Letters</title>
+    <style>
+      body {
+        background-color: #161616;
+        background-repeat: no-repeat;
+        background-size: cover;
+        z-index: -20;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      .letterouter {
+        overflow: hidden;
+        border-radius: 6px;
+        transition: transform 0.3s ease;
+        position: absolute;
+        transform: rotate(var(--rot, 0deg));
+        border: 4px solid black;
+        box-shadow: 0 8px 12px rgba(0, 0, 0, 0.8);
+        background-color: #000000;
+        animation: 
+          idlerot 0.6s ease-in-out infinite alternate,
+          idlemove 0.4s ease-in-out infinite alternate;
+        animation-delay: var(--delay, 0s);
+      }
+      .letterouter img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .letterouter h1 {
+        font-family: Papyrus, fantasy;
+        display: grid;
+        place-items: center;
+        height: 100%;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        color: #b83bea;
+      }
+      .letterouter:hover {
+        scale: 1.3;
+        z-index: 100;
+      }
+      @keyframes idlerot {
+        0% {
+          rotate: -15deg;
+        }
+        100% {
+          rotate: 15deg;
+        }
+      }
+      @keyframes idlemove {
+        0% {
+          transform: rotate(var(--rot, 0deg)) translateY(10px);
+        }
+        100% {
+          transform: rotate(var(--rot, 0deg)) translateY(-10px);
+        }
+      }
+    </style>
+</head>
+<body>
+    <script>
+      const str = "elusive violet eyes";
+
+      for (let i = 0; i < str.length; i++) {
+        const char = str[i].toUpperCase();
+        if (char !== " ") {
+          const letterDiv = document.createElement("div");
+          letterDiv.classList.add("letterouter");
+          letterDiv.style.top = "5.36vw"; // 75px, (1/14) is scaling from px to vw
+          letterDiv.style.left = `${i*Math.round(1200 / (str.length - 1)+2)*(1/14)+2.5}vw`; // 155px for 9 letters
+          letterDiv.style.width = `${Math.round(1408 / (str.length - 1))*(1/14)}vw`; // 176px for 9 letters
+          letterDiv.style.height = `${Math.round(1952 / (str.length - 1))*(1/14)}vw`; // 244px for 9 letters
+          letterDiv.style.setProperty("--rot", `${30*Math.random()-15}deg`);
+          letterDiv.style.setProperty("--delay", `${Math.random()*0.5}s`);
+
+          const letterImg = document.createElement("img");
+          letterImg.src = `${char}i.png`;
+          letterImg.alt = `${char}`;
+          letterDiv.appendChild(letterImg);
+
+          document.body.appendChild(letterDiv);
+        }
+      }
+    </script>
+</body>
+</html>
